@@ -12,14 +12,12 @@
       --blue-deep: #071936;
       --blue-mid: #0d3166;
       --blue-bright: #38bdf8;
-      --glass-bg: rgba(15, 42, 84, 0.44);
+      --glass-bg: rgba(15, 42, 84, 0.42);
       --glass-bg-hover: rgba(24, 62, 120, 0.58);
-      --glass-pill: rgba(56, 189, 248, 0.24);
-      --glass-pill-hover: rgba(56, 189, 248, 0.36);
-      --glass-border: rgba(255, 255, 255, 0.28);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.34);
+      --glass-highlight: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
       --text: #f8fbff;
-      --muted: rgba(226, 238, 255, 0.82);
+      --muted: rgba(226, 238, 255, 0.84);
     }
 
     * {
@@ -107,6 +105,40 @@
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
     }
 
+    /* Shared Liquid Glass Button Base */
+    .liquid-glass {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(56, 189, 248, 0.14) 48%, rgba(12, 36, 76, 0.46) 100%);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 12px 26px rgba(3, 14, 33, 0.34);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 52%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    .liquid-glass:hover {
+      transform: translateY(-2px);
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.3) 0%, rgba(56, 189, 248, 0.22) 48%, rgba(18, 52, 108, 0.56) 100%);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: var(--glass-highlight), 0 16px 32px rgba(3, 14, 33, 0.44);
+    }
+
+    .liquid-glass:active {
+      transform: scale(0.97);
+    }
+
     /* iPhone Liquid Glass Quick Action Buttons */
     .quick-actions {
       display: grid;
@@ -116,11 +148,6 @@
     }
 
     .action-btn {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 10px 24px rgba(4, 15, 34, 0.28);
       border-radius: 18px;
       padding: 13px 6px;
       color: var(--text);
@@ -131,7 +158,12 @@
       gap: 6px;
       font-size: 0.75rem;
       font-weight: 600;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .action-btn i,
+    .action-btn span {
+      position: relative;
+      z-index: 1;
     }
 
     .action-btn i {
@@ -139,25 +171,12 @@
       color: #7dd3fc;
     }
 
-    .action-btn:hover {
-      transform: translateY(-2px);
-      background: var(--glass-bg-hover);
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-
-    .action-btn:active {
-      transform: scale(0.96);
-    }
-
     /* iPhone Liquid Glass Primary Pill Button */
     .save-contact {
       width: 100%;
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.36) 0%, rgba(14, 116, 144, 0.42) 100%);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      background:
+        linear-gradient(155deg, rgba(125, 211, 252, 0.42) 0%, rgba(56, 189, 248, 0.26) 50%, rgba(14, 116, 144, 0.45) 100%);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.42);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 26px rgba(3, 14, 33, 0.35);
       border-radius: 999px;
       padding: 14px 18px;
       font-family: inherit;
@@ -169,17 +188,11 @@
       justify-content: center;
       gap: 8px;
       margin-bottom: 20px;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease;
     }
 
     .save-contact:hover {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.48) 0%, rgba(2, 132, 199, 0.52) 100%);
-      border-color: rgba(255, 255, 255, 0.62);
-      transform: translateY(-1px);
-    }
-
-    .save-contact:active {
-      transform: scale(0.98);
+      background:
+        linear-gradient(155deg, rgba(125, 211, 252, 0.54) 0%, rgba(56, 189, 248, 0.36) 50%, rgba(2, 132, 199, 0.55) 100%);
     }
 
     /* Liquid Glass Link Cards */
@@ -190,11 +203,6 @@
     }
 
     .link-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 10px 24px rgba(4, 15, 34, 0.26);
       border-radius: 20px;
       padding: 15px 18px;
       color: var(--text);
@@ -202,20 +210,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease;
-    }
-
-    .link-card:hover {
-      transform: translateY(-2px);
-      background: var(--glass-bg-hover);
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-
-    .link-card:active {
-      transform: scale(0.98);
     }
 
     .link-left {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -226,9 +225,11 @@
       width: 40px;
       height: 40px;
       border-radius: 13px;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.25) 0%, rgba(56, 189, 248, 0.16) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5);
       color: #7dd3fc;
       display: flex;
       align-items: center;
@@ -250,7 +251,9 @@
     }
 
     .arrow {
-      color: rgba(226, 238, 255, 0.75);
+      position: relative;
+      z-index: 1;
+      color: rgba(226, 238, 255, 0.78);
       font-size: 0.85rem;
     }
 
@@ -269,34 +272,34 @@
     <div class="tagline">Hospitality • Stays • Heritage</div>
     <h1>Luvkush Heritage</h1>
     <p class="bio">
-      Warm Nepali hospitality &amp; peaceful stays in Raniban, Nagarjun, Kathmandu — just minutes from Swayambhunath.
+      Warm Nepali hospitality & peaceful stays in Raniban, Nagarjun, Kathmandu — just minutes from Swayambhunath.
     </p>
 
     <div class="quick-actions">
-      <a href="tel:+9779851402330" class="action-btn">
+      <a href="tel:+9779851402330" class="action-btn liquid-glass">
         <i class="fa-solid fa-phone"></i>
         <span>Call</span>
       </a>
-      <a href="https://wa.me/9779851402330" target="_blank" rel="noopener" class="action-btn">
+      <a href="https://wa.me/9779851402330" target="_blank" rel="noopener" class="action-btn liquid-glass">
         <i class="fa-brands fa-whatsapp"></i>
         <span>WhatsApp</span>
       </a>
-      <a href="https://luvkusheritage.netlify.app" target="_blank" rel="noopener" class="action-btn">
+      <a href="https://luvkusheritage.netlify.app" target="_blank" rel="noopener" class="action-btn liquid-glass">
         <i class="fa-solid fa-globe"></i>
         <span>Website</span>
       </a>
-      <a href="https://maps.google.com/?q=Luvkush+Apartment+%26+Airbnb+Raniban+Nagarjun+Kathmandu" target="_blank" rel="noopener" class="action-btn">
+      <a href="https://maps.google.com/?q=Raniban+Nagarjun+Kathmandu" target="_blank" rel="noopener" class="action-btn liquid-glass">
         <i class="fa-solid fa-location-dot"></i>
         <span>Location</span>
       </a>
     </div>
 
-    <button class="save-contact" onclick="downloadVCard()">
+    <button class="save-contact liquid-glass" onclick="downloadVCard()">
       <i class="fa-solid fa-address-card"></i> Save Contact to Phone
     </button>
 
     <div class="links">
-      <a href="https://www.instagram.com/luvkushheritage?bqrl=MTQyZGdvazJ2OWRlYg%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="link-card">
+      <a href="https://www.instagram.com/luvkushheritage" target="_blank" rel="noopener" class="link-card liquid-glass">
         <div class="link-left">
           <div class="link-icon"><i class="fa-brands fa-instagram"></i></div>
           <div>
@@ -307,7 +310,7 @@
         <i class="fa-solid fa-chevron-right arrow"></i>
       </a>
 
-      <a href="https://www.facebook.com/share/192PKCjEYM/?mibextid=wwXIfr" target="_blank" rel="noopener" class="link-card">
+      <a href="https://www.facebook.com/share/192PKCjEYM/?mibextid=wwXIfr" target="_blank" rel="noopener" class="link-card liquid-glass">
         <div class="link-left">
           <div class="link-icon"><i class="fa-brands fa-facebook"></i></div>
           <div>
@@ -318,7 +321,7 @@
         <i class="fa-solid fa-chevron-right arrow"></i>
       </a>
 
-      <a href="https://www.tiktok.com/@luvkush.apartment?_r=1&_t=ZS-9BmeUWD1oX7" target="_blank" rel="noopener" class="link-card">
+      <a href="https://www.tiktok.com/@luvkush.apartment?_r=1&_t=ZS-9BmeUWD1oX7" target="_blank" rel="noopener" class="link-card liquid-glass">
         <div class="link-left">
           <div class="link-icon"><i class="fa-brands fa-tiktok"></i></div>
           <div>
@@ -331,7 +334,7 @@
     </div>
 
     <footer>
-      © 2026 Luvkush Heritage • Raniban, Kathmandu
+      © 2024 Luvkush Heritage • Raniban, Kathmandu
     </footer>
   </div>
 
