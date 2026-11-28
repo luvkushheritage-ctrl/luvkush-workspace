@@ -41,20 +41,17 @@
       text-align: center;
     }
 
-    .avatar {
+    img.avatar {
       width: 104px;
       height: 104px;
       margin: 0 auto 16px;
       border-radius: 50%;
       border: 3px solid var(--forest);
       background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--forest);
+      padding: 6px;
+      object-fit: contain;
+      object-position: center;
+      display: block;
       box-shadow: 0 10px 24px rgba(24, 58, 45, 0.14);
     }
 
@@ -215,7 +212,7 @@
 </head>
 <body>
   <div class="container">
-    <img src="logo.jpg" alt="Luvkush Heritage Logo" class="avatar" style="object-fit: cover;">
+    <img src="logo.jpg" alt="Luvkush Heritage Logo" class="avatar">
 
     <div class="tagline">Hospitality • Stays • Heritage</div>
     <h1>Luvkush Heritage</h1>
